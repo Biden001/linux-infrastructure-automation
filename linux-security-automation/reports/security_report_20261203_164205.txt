@@ -1,0 +1,54 @@
+
+PLAY [Trien khai Web Server] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web_server]
+
+TASK [Cai dat Nginx] ***********************************************************
+ok: [web_server]
+
+TASK [Khoi dong va bat tu dong chay Nginx] *************************************
+ok: [web_server]
+
+TASK [Trien khai trang chu dong (Server Status Dashboard)] *********************
+changed: [web_server]
+
+RUNNING HANDLER [Reload Nginx] *************************************************
+changed: [web_server]
+
+PLAY [Trien khai DHCP Server] **************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [dhcp_server]
+
+TASK [Tu dong tim card mang LAN (dai 192.168.56.x)] ****************************
+ok: [dhcp_server]
+
+TASK [Cai dat isc-dhcp-server] *************************************************
+ok: [dhcp_server]
+
+TASK [Gan card mang LAN cho dich vu DHCP] **************************************
+ok: [dhcp_server]
+
+TASK [Cau hinh dai IP cap phat trong dhcpd.conf] *******************************
+ok: [dhcp_server]
+
+TASK [Khoi dong lai va bat tu dong chay DHCP] **********************************
+changed: [dhcp_server]
+
+PLAY RECAP *********************************************************************
+dhcp_server                : ok=6    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web_server                 : ok=5    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+============================================================
+ KIEM TRA TRANG THAI DICH VU                                
+============================================================
+
+--- 1. Trang thai Nginx (Web Server 192.168.56.10) ---
+web_server | CHANGED | rc=0 >>
+active
+
+--- 2. Trang thai DHCP (DHCP Server 192.168.56.20) ---
+dhcp_server | CHANGED | rc=0 >>
+active

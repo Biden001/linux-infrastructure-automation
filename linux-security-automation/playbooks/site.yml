@@ -1,0 +1,75 @@
+---
+# PHAN 1: TRIEN KHAI WEB SERVER (NGINX)
+- name: Trien khai Web Server
+  hosts: web_servers
+  become: yes
+  tasks:
+    - name: Cai dat Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Khoi dong va bat tu dong chay Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Trien khai trang chu dong (Server Status Dashboard)
+      template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+      notify: Reload Nginx
+
+  handlers:
+    - name: Reload Nginx
+      service:
+        name: nginx
+        state: reloaded
+
+# PHAN 2: TRIEN KHAI DHCP SERVER
+- name: Trien khai DHCP Server
+  hosts: dhcp_servers
+  become: yes
+  tasks:
+    - name: Tu dong tim card mang LAN (dai 192.168.56.x)
+      shell: "ip -4 -o addr show | grep 192.168.56 | awk '{print $2}'"
+      register: lan_nic
+      changed_when: false
+
+    - name: Cai dat isc-dhcp-server
+      apt:
+        name: isc-dhcp-server
+        state: present
+        update_cache: yes
+
+    - name: Gan card mang LAN cho dich vu DHCP
+      lineinfile:
+        path: /etc/default/isc-dhcp-server
+        regexp: '^INTERFACESv4='
+        line: 'INTERFACESv4="{{ lan_nic.stdout }}"'
+
+    - name: Cau hinh dai IP cap phat trong dhcpd.conf
+      copy:
+        dest: /etc/dhcp/dhcpd.conf
+        content: |
+          default-lease-time 600;
+          max-lease-time 7200;
+          authoritative;
+
+          subnet 192.168.56.0 netmask 255.255.255.0 {
+            range 192.168.56.100 192.168.56.150;
+            option routers 192.168.56.1;
+            option domain-name-servers 8.8.8.8, 1.1.1.1;
+          }
+        mode: '0644'
+
+    - name: Khoi dong lai va bat tu dong chay DHCP
+      service:
+        name: isc-dhcp-server
+        state: restarted
+        enabled: yes

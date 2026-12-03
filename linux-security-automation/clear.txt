@@ -1,0 +1,2 @@
+ansible all -b -m shell -a "systemctl stop unattended-upgrades apt-daily.timer apt-daily-upgrade.timer; systemctl disable unattended-upgrades apt-daily.timer apt-daily-upgrade.timer; pkill -9 -f 'unattended-upgr|apt|dpkg' || true; rm -f /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/lib/apt/lists/lock /var/cache/apt/archives/lock; dpkg --configure -a"
+ansible all -b -m shell -a "rm -f /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/lib/apt/lists/lock /var/cache/apt/archives/lock && dpkg --configure -a"

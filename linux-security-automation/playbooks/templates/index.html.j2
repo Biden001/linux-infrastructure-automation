@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ ansible_hostname }} | Hardened Linux Node</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      max-width: 720px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .title h1 { font-size: 22px; color: #f8fafc; }
+    .title p { font-size: 13px; color: #94a3b8; margin-top: 4px; }
+    .badge {
+      background: #064e3b;
+      color: #34d399;
+      border: 1px solid #10b981;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .label { font-size: 11px; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.5px; }
+    .value { font-size: 15px; font-weight: 600; color: #f1f5f9; margin-top: 6px; word-break: break-all; }
+    .section-title { font-size: 13px; text-transform: uppercase; color: #94a3b8; margin-bottom: 10px; }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .control-item {
+      background: #0f172a;
+      border-left: 3px solid #10b981;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .footer {
+      font-size: 12px;
+      color: #64748b;
+      text-align: right;
+      border-top: 1px solid #334155;
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="title">
+        <h1>{{ ansible_hostname }}</h1>
+        <p>Automated Linux Server Provisioning & Security Hardening</p>
+      </div>
+      <span class="badge">NGINX ONLINE</span>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div class="label">IPv4 Address</div>
+        <div class="value">{{ ansible_default_ipv4.address | default('N/A') }}</div>
+      </div>
+      <div class="box">
+        <div class="label">Operating System</div>
+        <div class="value">{{ ansible_distribution }} {{ ansible_distribution_version }}</div>
+      </div>
+      <div class="box">
+        <div class="label">Kernel Version</div>
+        <div class="value">{{ ansible_kernel }}</div>
+      </div>
+      <div class="box">
+        <div class="label">Hardware Specs</div>
+        <div class="value">{{ ansible_processor_vcpus }} vCPU / {{ ansible_memtotal_mb }} MB RAM</div>
+      </div>
+    </div>
+
+    <div class="section-title">Applied Security & Automation Baseline</div>
+    <div class="controls">
+      <div class="control-item">Managed by: <strong>Ansible Playbook</strong></div>
+      <div class="control-item">Firewall Policy: <strong>UFW Enabled</strong></div>
+      <div class="control-item">Remote Access: <strong>SSH Hardened</strong></div>
+      <div class="control-item">Web Service: <strong>Nginx Active</strong></div>
+    </div>
+
+    <div class="footer">
+      Last deployed: {{ ansible_date_time.date }} {{ ansible_date_time.time }} ({{ ansible_date_time.tz }})
+    </div>
+  </div>
+</body>
+</html>
