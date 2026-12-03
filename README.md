@@ -1,8 +1,5 @@
 # Tự động hóa triển khai và cấu hình hệ thống máy chủ Linux
 
-Đồ án môn **Các vấn đề hiện đại của Truyền thông và Mạng máy tính** – Khoa CNTT, Trường Đại học Khoa học Huế.  
-**Sinh viên thực hiện:** Đoàn Quang Huy (`23T1020245`) – Nhóm 7 | **Năm học:** 2026 – 2027
-
 ---
 
 ## 1. Tổng quan
